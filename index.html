@@ -14,13 +14,16 @@ const CONTATO={
  endereco:"[Exemplo] Rua das Festas, 123, São Paulo - SP"
 };
 /* ===== 2. SERVIÇOS: para criar um novo, copie um bloco { ... } =====
-   capa e fotos: deixe "" para imagem de exemplo, ou use "fotos/nome.jpg" */
+   capa e fotos: cole o link direto da imagem (fotos atuais: Unsplash), ou deixe "" */
 const SERVICOS=[
 {id:"decoracao",nome:"Decoração de Festas e Pegue e Monte",cor:"#b0246b",palavra:"FESTA",
  chamada:"Sua festa montada por nós ou um kit para montar do seu jeito.",
  descricao:"Escolha entre a decoração completa, feita pela nossa equipe, ou o kit Pegue e Monte, que o senhor retira, monta e devolve.",
  inclui:["[Exemplo] Painel e mesas decorativas","[Exemplo] Arco de balões","[Exemplo] Suportes para bolo e doces"],
- capa:"",fotos:["","",""],
+ capa:"https://images.unsplash.com/photo-1560128411-79892dd93bf8?fm=jpg&q=80&w=1920&auto=format&fit=max",
+ fotos:["https://images.unsplash.com/photo-1774290687229-a725965554c6?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1777332547120-e7ec407b5ed6?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1602328790041-ee36d98e677c?fm=jpg&q=80&w=1920&auto=format&fit=max"],
  grupos:[
   {titulo:"Decoração montada pela equipe",texto:"Nós levamos, montamos e desmontamos.",itens:[["Decoração Essencial","[Exemplo] Painel, mesa principal e balões."],["Decoração Completa","[Exemplo] Cenário completo com arco e mobiliário."]]},
   {titulo:"Pegue e Monte (kits por tema)",texto:"O cliente retira, monta e devolve.",itens:[["Kit Jardim","[Exemplo] Flores e tons suaves."],["Kit Safári","[Exemplo] Folhagens e animais."],["Kit Fundo do Mar","[Exemplo] Azuis e conchas."]]}],
@@ -29,14 +32,20 @@ const SERVICOS=[
  chamada:"Lembrancinhas feitas à mão, com a identidade do seu evento.",
  descricao:"Velas artesanais personalizadas para aniversários, casamentos, chás e eventos de empresa.",
  inclui:["Escolha de modelo, aroma e cor","Etiqueta personalizada","[Exemplo] Embalagem para presente"],
- capa:"",fotos:["","",""],
+ capa:"https://images.unsplash.com/photo-1603905179139-db12ab535ca9?fm=jpg&q=80&w=1920&auto=format&fit=max",
+ fotos:["https://images.unsplash.com/photo-1612293905607-b003de9e54fb?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1602607203475-c5e99918dfc5?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1624479163091-3c000402218d?fm=jpg&q=80&w=1920&auto=format&fit=max"],
  personalizar:{nome:"Vela personalizada",campos:[["Modelo",["[Exemplo] Pote de vidro","[Exemplo] Latinha","[Exemplo] Mini moldada"]],["Aroma",["Baunilha","Lavanda","Capim-limão"]],["Cor",["Branca","Rosa","Azul","Amarela"]],["Texto da etiqueta"]]},
  faq:[["Há quantidade mínima?","[Exemplo] Informe aqui a quantidade mínima."],["Qual o prazo de produção?","[Exemplo] Informe aqui o prazo."]]},
 {id:"bar-de-drinks",nome:"Bar de Drinks",cor:"#14707d",palavra:"BRINDE",
  chamada:"Coquetéis com e sem álcool para todos os convidados.",
  descricao:"Um bar preparado para o seu evento, com cardápio de coquetéis alcoólicos e não alcoólicos.",
  inclui:["[Exemplo] Bartender","[Exemplo] Balcão e utensílios","[Exemplo] Copos e gelo"],
- capa:"",fotos:["","",""],abas:true,
+ capa:"https://images.unsplash.com/photo-1758272133713-52c6bb9f74f0?fm=jpg&q=80&w=1920&auto=format&fit=max",
+ fotos:["https://images.unsplash.com/photo-1771476320575-02ab6cc4ecd9?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1770135005669-0094609c733e?fm=jpg&q=80&w=1920&auto=format&fit=max",
+  "https://images.unsplash.com/photo-1768508948990-f5866f800fad?fm=jpg&q=80&w=1920&auto=format&fit=max"],abas:true,
  aviso:"Bebidas alcoólicas somente para maiores de 18 anos.",
  grupos:[
   {titulo:"Com álcool",itens:[["Aurora","[Exemplo] Gim, laranja e grenadine."],["Brisa Azul","[Exemplo] Vodca, curaçau e limão."],["Jardim","[Exemplo] Rum, hortelã e limão."]]},
@@ -163,7 +172,7 @@ const item=(x,g)=>`<div class="box rv"><h3>${x[0]}</h3><p>${x[1]}</p><button cla
 const gr=s.grupos||[];
 return `<div style="--c:${s.cor}"><div class="capa" style="--i:url('${esc(foto(s.capa,s.cor,""))}')"><div><h1>${s.nome}</h1><button class="btn" data-ir>Pedir orçamento</button></div></div>
 <section><h2>Sobre o serviço</h2><p>${s.descricao}</p><h3 style="margin-top:28px">O que está incluso</h3><ul style="padding-left:20px">${s.inclui.map(i=>`<li>${i}</li>`).join("")}</ul></section>
-<section><h2>Galeria</h2><div class="grid gal">${s.fotos.map((f,i)=>`<button class="rv" style="--d:${i*.12}s"><img src='${foto(f,s.cor,"Foto de exemplo "+(i+1))}' alt="${s.nome}, foto ${i+1}"></button>`).join("")}</div></section>
+<section><h2>Galeria</h2><div class="grid gal">${s.fotos.map((f,i)=>`<button class="rv" style="--d:${i*.12}s"><img src='${foto(f,s.cor,"Foto "+(i+1))}' alt="${s.nome}, foto ${i+1}"></button>`).join("")}</div></section>
 <section id="op"><h2>Opções</h2>${s.abas?`<div class="tabs" role="tablist">${gr.map((g,i)=>`<button role="tab" aria-selected="${!i}" data-aba="${i}">${g.titulo}</button>`).join("")}</div>`:""}
 ${gr.map((g,i)=>`<div class="gr" ${s.abas&&i?"hidden":""} style="margin-bottom:48px">${s.abas?"":`<h3>${g.titulo}</h3><p>${g.texto||""}</p><br>`}<div class="grid">${g.itens.map(x=>item(x,g.titulo)).join("")}</div></div>`).join("")}
 ${s.personalizar?`<form class="box" id="pz" data-n="${s.personalizar.nome}">${s.personalizar.campos.map(([n,o])=>`<label>${n}${o?`<select name="${n}">${o.map(v=>`<option>${v}</option>`).join("")}</select>`:`<input name="${n}" maxlength="60">`}</label>`).join("")}<label>Quantidade<input type="number" name="q" min="1" value="20" required></label><button class="btn">Adicionar ao orçamento</button></form>`:""}
